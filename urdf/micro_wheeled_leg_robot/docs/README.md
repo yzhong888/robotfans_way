@@ -385,3 +385,21 @@ RC_TAG=extend RC_KIND=iso "C:/Program Files/FreeCAD 26.3/bin/freecad.exe" work/r
 ```
 
 修改 `PARTS` 中的质量模式/密度、`COLLISION` 尺寸或 `joint_limits` 后重新运行 1)+2) 即可；`build_report.json` 会记录每个零件的质量与三角形数。
+
+---
+
+## 11. 在线查看（viewer.robotsfan.com）
+
+在线查看器 <https://viewer.robotsfan.com/> 完全在浏览器本地解析文件：它**无法访问本机磁盘上的相对路径**，也不会去服务器拉取 `meshes/`，只在"本次拖入 / 选中的文件"里按相对路径与文件名查找 `<mesh filename="...">`。
+
+因此：
+
+- **只拖入单个 `.urdf`** → 9 个 link / 8 个 joint 能解析（关节面板、结构树都有），但 9 个 OBJ 网格全部找不到，视口里只剩网格地面和坐标轴，看不到三维模型；
+- **不支持 zip 压缩包**，也不支持 `data:` URI 或远程 URL 作为网格路径（已实测均无法显示）。
+
+正确用法（任选其一，均已实测通过）：
+
+1. **拖整个文件夹**：把 `micro_wheeled_leg_robot/` 文件夹（或上一级 `urdf/` 文件夹）整体拖到页面上，文件树中出现 `meshes/visual/*.obj` 后模型即显示；
+2. **多选文件**：点「加载文件」，同时选中 `.urdf` 与 `meshes/visual/` 下 9 个 `.obj`（可一并选上 `robot.mtl`），查看器会按文件名匹配网格。
+
+补充说明：查看器不解析 `robot.mtl`，OBJ 中按 `usemtl` 分组的零件会统一显示为白色，但不影响几何、关节联动、碰撞/惯量/质心显示；`micro_wheeled_leg_robot.urdf` 与 `micro_wheeled_leg_robot_isaac.urdf` 两种拖入方式均可正常显示。
