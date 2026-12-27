@@ -1,0 +1,89 @@
+# Micro-Wheeled Leg Robot visual materials
+
+newmtl carbon
+Ka 0.0213 0.0220 0.0238
+Kd 0.0850 0.0880 0.0950
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl pa12
+Ka 0.0400 0.0405 0.0425
+Kd 0.1600 0.1620 0.1700
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl pom
+Ka 0.0500 0.0500 0.0525
+Kd 0.2000 0.2000 0.2100
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl steel
+Ka 0.1400 0.1425 0.1475
+Kd 0.5600 0.5700 0.5900
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl aluminum
+Ka 0.1825 0.1850 0.1900
+Kd 0.7300 0.7400 0.7600
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl rubber
+Ka 0.0075 0.0075 0.0080
+Kd 0.0300 0.0300 0.0320
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl pcb
+Ka 0.0088 0.0475 0.0225
+Kd 0.0350 0.1900 0.0900
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl battery
+Ka 0.0175 0.0250 0.0500
+Kd 0.0700 0.1000 0.2000
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl servo
+Ka 0.0550 0.0575 0.0625
+Kd 0.2200 0.2300 0.2500
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl motor
+Ka 0.0650 0.0675 0.0725
+Kd 0.2600 0.2700 0.2900
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl motor_rotor
+Ka 0.0900 0.0825 0.0725
+Kd 0.3600 0.3300 0.2900
+Ks 0.25 0.25 0.25
+Ns 40.0
+d 1.0
+illum 2

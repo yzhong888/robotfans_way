@@ -1,0 +1,266 @@
+{
+ "robot": {
+  "name": "micro_wheeled_leg_robot",
+  "label": "micro_wheeled_leg_robot"
+ },
+ "links": [
+  {
+   "name": "base_link",
+   "label": "base_link",
+   "label2": "base_link",
+   "placement_base_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "left_thigh_link",
+   "label": "left_thigh_link",
+   "label2": "left_thigh_link",
+   "placement_base_mm": [
+    1.9040000000000001,
+    32.099999999999994,
+    54.913999999999994
+   ]
+  },
+  {
+   "name": "left_pushrod_link",
+   "label": "left_pushrod_link",
+   "label2": "left_pushrod_link",
+   "placement_base_mm": [
+    -15.791,
+    41.8,
+    71.128
+   ]
+  },
+  {
+   "name": "left_calf_link",
+   "label": "left_calf_link",
+   "label2": "left_calf_link",
+   "placement_base_mm": [
+    -46.73400000000002,
+    38.599999999999994,
+    36.27399999999999
+   ]
+  },
+  {
+   "name": "left_wheel_link",
+   "label": "left_wheel_link",
+   "label2": "left_wheel_link",
+   "placement_base_mm": [
+    -1.4210854715202004e-14,
+    43.65,
+    18.49999999999998
+   ]
+  },
+  {
+   "name": "right_thigh_link",
+   "label": "right_thigh_link",
+   "label2": "right_thigh_link",
+   "placement_base_mm": [
+    1.9040000000000001,
+    -32.099999999999994,
+    54.913999999999994
+   ]
+  },
+  {
+   "name": "right_pushrod_link",
+   "label": "right_pushrod_link",
+   "label2": "right_pushrod_link",
+   "placement_base_mm": [
+    -15.791,
+    -41.8,
+    71.128
+   ]
+  },
+  {
+   "name": "right_calf_link",
+   "label": "right_calf_link",
+   "label2": "right_calf_link",
+   "placement_base_mm": [
+    -46.73400000000002,
+    -38.599999999999994,
+    36.27399999999999
+   ]
+  },
+  {
+   "name": "right_wheel_link",
+   "label": "right_wheel_link",
+   "label2": "right_wheel_link",
+   "placement_base_mm": [
+    -1.4210854715202004e-14,
+    -43.65,
+    18.49999999999998
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "left_hip_joint",
+   "label": "left_hip_joint",
+   "label2": "left_hip_joint",
+   "type": "revolute",
+   "parent": "base_link",
+   "child": "left_thigh_link",
+   "origin": [
+    1.9040000000000001,
+    32.099999999999994,
+    54.913999999999994
+   ],
+   "lower": -35.15623194299121,
+   "upper": 0.9999832398418258,
+   "mimic": false,
+   "mimicked": null,
+   "multiplier": 1.0,
+   "offset": 0.0,
+   "position": 0.0
+  },
+  {
+   "name": "left_pushrod_joint",
+   "label": "left_pushrod_joint",
+   "label2": "left_pushrod_joint",
+   "type": "revolute",
+   "parent": "base_link",
+   "child": "left_pushrod_link",
+   "origin": [
+    -15.791,
+    41.8,
+    71.128
+   ],
+   "lower": -37.47143980155584,
+   "upper": 4.010704565915763,
+   "mimic": true,
+   "mimicked": "left_hip_joint",
+   "multiplier": 0.949862,
+   "offset": 0.0,
+   "position": 0.0
+  },
+  {
+   "name": "left_knee_joint",
+   "label": "left_knee_joint",
+   "label2": "left_knee_joint",
+   "type": "revolute",
+   "parent": "left_thigh_link",
+   "child": "left_calf_link",
+   "origin": [
+    -48.63800000000001,
+    18.640000000000004,
+    6.500000000000002
+   ],
+   "lower": -5.500394833255903,
+   "upper": 78.49521793292278,
+   "mimic": true,
+   "mimicked": "left_hip_joint",
+   "multiplier": -2.14596,
+   "offset": 0.0,
+   "position": 0.0
+  },
+  {
+   "name": "left_wheel_joint",
+   "label": "left_wheel_joint",
+   "label2": "left_wheel_joint",
+   "type": "continuous",
+   "parent": "left_calf_link",
+   "child": "left_wheel_link",
+   "origin": [
+    46.734,
+    17.774000000000004,
+    5.050000000000001
+   ],
+   "lower": 0.0,
+   "upper": 0.0,
+   "mimic": false,
+   "mimicked": null,
+   "multiplier": 1.0,
+   "offset": 0.0,
+   "position": 0.0
+  },
+  {
+   "name": "right_hip_joint",
+   "label": "right_hip_joint",
+   "label2": "right_hip_joint",
+   "type": "revolute",
+   "parent": "base_link",
+   "child": "right_thigh_link",
+   "origin": [
+    1.9040000000000001,
+    -32.099999999999994,
+    54.913999999999994
+   ],
+   "lower": -35.15623194299121,
+   "upper": 0.9999832398418258,
+   "mimic": false,
+   "mimicked": null,
+   "multiplier": 1.0,
+   "offset": 0.0,
+   "position": 0.0
+  },
+  {
+   "name": "right_pushrod_joint",
+   "label": "right_pushrod_joint",
+   "label2": "right_pushrod_joint",
+   "type": "revolute",
+   "parent": "base_link",
+   "child": "right_pushrod_link",
+   "origin": [
+    -15.791,
+    -41.8,
+    71.128
+   ],
+   "lower": -37.47143980155584,
+   "upper": 4.010704565915763,
+   "mimic": true,
+   "mimicked": "right_hip_joint",
+   "multiplier": 0.949862,
+   "offset": 0.0,
+   "position": 0.0
+  },
+  {
+   "name": "right_knee_joint",
+   "label": "right_knee_joint",
+   "label2": "right_knee_joint",
+   "type": "revolute",
+   "parent": "right_thigh_link",
+   "child": "right_calf_link",
+   "origin": [
+    -48.63800000000001,
+    18.640000000000004,
+    -6.500000000000002
+   ],
+   "lower": -5.500394833255903,
+   "upper": 78.49521793292278,
+   "mimic": true,
+   "mimicked": "right_hip_joint",
+   "multiplier": -2.14596,
+   "offset": 0.0,
+   "position": 0.0
+  },
+  {
+   "name": "right_wheel_joint",
+   "label": "right_wheel_joint",
+   "label2": "right_wheel_joint",
+   "type": "continuous",
+   "parent": "right_calf_link",
+   "child": "right_wheel_link",
+   "origin": [
+    46.734,
+    17.774000000000004,
+    -5.050000000000001
+   ],
+   "lower": 0.0,
+   "upper": 0.0,
+   "mimic": false,
+   "mimicked": null,
+   "multiplier": 1.0,
+   "offset": 0.0,
+   "position": 0.0
+  }
+ ],
+ "joint_variables": {
+  "left_hip_joint": "left_hip_joint_deg",
+  "left_wheel_joint": "left_wheel_joint_deg",
+  "right_hip_joint": "right_hip_joint_deg",
+  "right_wheel_joint": "right_wheel_joint_deg"
+ }
+}
