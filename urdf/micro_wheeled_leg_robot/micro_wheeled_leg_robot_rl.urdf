@@ -1,0 +1,283 @@
+<?xml version="1.0"?>
+<!--
+  micro_wheeled_leg_robot : RL VARIANT for Isaac Sim 5.1.0 / Isaac Lab 2.3.x
+  Base: micro_wheeled_leg_robot_isaac.urdf (pushrod mass + inertia already patched).
+
+  Difference vs. micro_wheeled_leg_robot_isaac.urdf:
+   - the four <mimic> tags are REMOVED (knee/pushrod used to mimic the hip joint).
+     Reason: on Isaac Sim 5.x + Isaac Lab the URDF mimic tag becomes a PhysX
+     Tendon (PhysxMimicJointAPI), which is a solver constraint and is not reliably
+     replicated across thousands of cloned envs. The coupling is instead handled
+     explicitly in the RL environment (see isaac_lab/micro_wheeled_leg_env.py):
+        knee    target = -2.145960 * hip target
+        pushrod target =  0.949862 * hip target
+     with the same PD gains, which reproduces the 4-bar kinematics to < 1.3 mm at
+     the D pin / < 2 deg over the whole hip range.
+  Everything else (links, geometry, inertias, limits, dynamics) is UNCHANGED.
+-->
+<!-- Micro-Wheeled Leg Robot (dual wheel + dual 4-bar leg), generated from OriginalRobotModel.stp -->
+<!-- Units: meters, kilograms, radians. Base frame: +X forward, +Y left, +Z up; origin on ground below wheel axle. -->
+<robot name="micro_wheeled_leg_robot">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.010862 -0.000001 0.054631" rpy="0 0 0"/>
+      <mass value="0.192046"/>
+      <inertia ixx="7.705715057e-05" ixy="-3.684662898e-09" ixz="2.544815900e-06" iyy="6.566976302e-05" iyz="2.474860558e-09" izz="1.181979065e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/base_link.obj"/>
+      </geometry>
+      <material name="body_dark">
+        <color rgba="0.150 0.155 0.165 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.000592 0.000000 0.059543" rpy="0.000000 0.000000 0.000000"/>
+      <geometry>
+        <box size="0.059675 0.064000 0.040257"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_thigh_link">
+    <inertial>
+      <origin xyz="-0.012099 0.006470 -0.003029" rpy="0 0 0"/>
+      <mass value="0.009283"/>
+      <inertia ixx="7.477275974e-07" ixy="2.904887235e-08" ixz="-7.151584996e-07" iyy="3.259030487e-06" iyz="1.097435515e-08" izz="2.896278295e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/left_thigh_link.obj"/>
+      </geometry>
+      <material name="carbon_black">
+        <color rgba="0.085 0.088 0.095 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.024319 0.003250 -0.009320" rpy="0.000000 2.775618 0.000000"/>
+      <geometry>
+        <box size="0.050000 0.011000 0.012000"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_pushrod_link">
+    <inertial>
+      <origin xyz="-0.021119 0.000000 -0.012422" rpy="0 0 0"/>
+      <mass value="0.002000"/>
+      <inertia ixx="1.500000000e-06" ixy="0.0" ixz="-3.000000000e-07" iyy="3.000000000e-06" iyz="0.0" izz="2.200000000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/left_pushrod_link.obj"/>
+      </geometry>
+      <material name="pa12_black">
+        <color rgba="0.160 0.162 0.170 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.021080 0.000000 -0.015294" rpy="0.000000 2.513931 0.000000"/>
+      <geometry>
+        <box size="0.052000 0.004000 0.006000"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_calf_link">
+    <inertial>
+      <origin xyz="0.038668 -0.001473 -0.014655" rpy="0 0 0"/>
+      <mass value="0.033743"/>
+      <inertia ixx="3.424392311e-06" ixy="5.715127058e-07" ixz="3.406136136e-06" iyy="1.241761487e-05" iyz="-2.249538875e-07" izz="1.103748071e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/left_calf_link.obj"/>
+      </geometry>
+      <material name="pa12_black">
+        <color rgba="0.160 0.162 0.170 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.014955 0.002525 -0.005688" rpy="0.000000 0.363429 0.000000"/>
+      <geometry>
+        <box size="0.032000 0.012000 0.016000"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wheel_link">
+    <inertial>
+      <origin xyz="-0.000050 0.001279 0.000102" rpy="0 0 0"/>
+      <mass value="0.021028"/>
+      <inertia ixx="2.259163769e-06" ixy="-2.272813213e-10" ixz="2.257086800e-10" iyy="3.568017297e-06" iyz="-8.967920961e-11" izz="2.262697909e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/left_wheel_link.obj"/>
+      </geometry>
+      <material name="rubber_black">
+        <color rgba="0.030 0.030 0.032 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="1.570796 0.000000 0.000000"/>
+      <geometry>
+        <cylinder radius="0.018500" length="0.013000"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_thigh_link">
+    <inertial>
+      <origin xyz="-0.012099 -0.006470 -0.003029" rpy="0 0 0"/>
+      <mass value="0.009283"/>
+      <inertia ixx="7.477233866e-07" ixy="-2.904823052e-08" ixz="-7.151556362e-07" iyy="3.259009402e-06" iyz="-1.097431589e-08" izz="2.896261098e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/right_thigh_link.obj"/>
+      </geometry>
+      <material name="carbon_black">
+        <color rgba="0.085 0.088 0.095 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.024319 -0.003250 -0.009320" rpy="0.000000 2.775618 0.000000"/>
+      <geometry>
+        <box size="0.050000 0.011000 0.012000"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_pushrod_link">
+    <inertial>
+      <origin xyz="-0.021119 0.000000 -0.012422" rpy="0 0 0"/>
+      <mass value="0.002000"/>
+      <inertia ixx="1.500000000e-06" ixy="0.0" ixz="-3.000000000e-07" iyy="3.000000000e-06" iyz="0.0" izz="2.200000000e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/right_pushrod_link.obj"/>
+      </geometry>
+      <material name="pa12_black">
+        <color rgba="0.160 0.162 0.170 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.021080 0.000000 -0.015294" rpy="0.000000 2.513931 0.000000"/>
+      <geometry>
+        <box size="0.052000 0.004000 0.006000"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_calf_link">
+    <inertial>
+      <origin xyz="0.038667 0.001473 -0.014656" rpy="0 0 0"/>
+      <mass value="0.033743"/>
+      <inertia ixx="3.422445986e-06" ixy="-5.715302587e-07" ixz="3.403852877e-06" iyy="1.241761928e-05" iyz="2.249079350e-07" izz="1.103943145e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/right_calf_link.obj"/>
+      </geometry>
+      <material name="pa12_black">
+        <color rgba="0.160 0.162 0.170 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.014955 -0.002525 -0.005688" rpy="0.000000 0.363429 0.000000"/>
+      <geometry>
+        <box size="0.032000 0.012000 0.016000"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wheel_link">
+    <inertial>
+      <origin xyz="-0.000106 -0.001279 -0.000043" rpy="0 0 0"/>
+      <mass value="0.021028"/>
+      <inertia ixx="2.260510080e-06" ixy="1.096267992e-10" ixz="1.731021048e-09" iyy="3.568017297e-06" iyz="-2.183610632e-10" izz="2.261351598e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/visual/right_wheel_link.obj"/>
+      </geometry>
+      <material name="rubber_black">
+        <color rgba="0.030 0.030 0.032 1.000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="1.570796 0.000000 0.000000"/>
+      <geometry>
+        <cylinder radius="0.018500" length="0.013000"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="left_thigh_link"/>
+    <origin xyz="0.001904 0.032100 0.054914" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.613592" upper="0.017453" effort="0.441300" velocity="11.635000"/>
+    <dynamics damping="0.020000" friction="0.005000"/>
+  </joint>
+  <joint name="left_pushrod_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="left_pushrod_link"/>
+    <origin xyz="-0.015791 0.041800 0.071128" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.654000" upper="0.070000" effort="1.000000" velocity="11.635000"/>
+    <dynamics damping="0.005000" friction="0.001000"/>
+  </joint>
+  <joint name="left_knee_joint" type="revolute">
+    <parent link="left_thigh_link"/>
+    <child link="left_calf_link"/>
+    <origin xyz="-0.048638 0.006500 -0.018640" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.096000" upper="1.370000" effort="1.000000" velocity="11.635000"/>
+    <dynamics damping="0.010000" friction="0.002000"/>
+  </joint>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="left_calf_link"/>
+    <child link="left_wheel_link"/>
+    <origin xyz="0.046734 0.005050 -0.017774" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="0.200000" velocity="50.000000"/>
+    <dynamics damping="0.000500" friction="0.000200"/>
+  </joint>
+  <joint name="right_hip_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_thigh_link"/>
+    <origin xyz="0.001904 -0.032100 0.054914" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.613592" upper="0.017453" effort="0.441300" velocity="11.635000"/>
+    <dynamics damping="0.020000" friction="0.005000"/>
+  </joint>
+  <joint name="right_pushrod_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_pushrod_link"/>
+    <origin xyz="-0.015791 -0.041800 0.071128" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.654000" upper="0.070000" effort="1.000000" velocity="11.635000"/>
+    <dynamics damping="0.005000" friction="0.001000"/>
+  </joint>
+  <joint name="right_knee_joint" type="revolute">
+    <parent link="right_thigh_link"/>
+    <child link="right_calf_link"/>
+    <origin xyz="-0.048638 -0.006500 -0.018640" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.096000" upper="1.370000" effort="1.000000" velocity="11.635000"/>
+    <dynamics damping="0.010000" friction="0.002000"/>
+  </joint>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="right_calf_link"/>
+    <child link="right_wheel_link"/>
+    <origin xyz="0.046734 -0.005050 -0.017774" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="0.200000" velocity="50.000000"/>
+    <dynamics damping="0.000500" friction="0.000200"/>
+  </joint>
+</robot>
